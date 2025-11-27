@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    // 1. Требования ТЗ (Среда выполнения)
+    "target": "ES2020",             // Указано в ТЗ
+    "module": "CommonJS",           // Указано в ТЗ
+
+    // 2. Требования ТЗ (Структура проекта)
+    "rootDir": "src",               // Указано в ТЗ: исходные файлы в 'src'
+    "outDir": "dist",               // Указано в ТЗ: скомпилированные файлы в 'dist'
+
+    // 3. Строгая типизация
+    "strict": true,                 // Указано в ТЗ: включить все строгие проверки
+
+    // 4. Совместимость с Node.js (устранение ошибки TS1295)
+    "esModuleInterop": true,        // Разрешает `import X from 'package'` даже если пакет — CommonJS. Критично для uuid.
+    "skipLibCheck": true,           // Ускоряет компиляцию, игнорируя файлы в node_modules
+
+    // 5. Дополнительные рекомендации для чистоты
+    "forceConsistentCasingInFileNames": true, // Гарантирует, что регистр имен файлов совпадает
+    "noImplicitAny": true,          // Включено флагом "strict", но явно полезно
+    "moduleResolution": "node"      // Стратегия поиска модулей для CommonJS
+  },
+  "include": [
+    "src/**/*.ts" // Указываем, какие файлы обрабатывать
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}
